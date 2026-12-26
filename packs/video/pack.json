@@ -1,0 +1,10 @@
+{
+  "name": "video",
+  "displayName": "视频制作技能包",
+  "version": "0.1.0",
+  "description": "覆盖选题、脚本、分镜、剪辑、字幕和发布复盘。",
+  "dependencies": [
+    "core"
+  ],
+  "skills": []
+}

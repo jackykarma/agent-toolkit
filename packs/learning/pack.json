@@ -1,0 +1,10 @@
+{
+  "name": "learning",
+  "displayName": "学习成长技能包",
+  "version": "0.1.0",
+  "description": "用于规划学习路线、精读资料、整理知识和检验学习效果。",
+  "dependencies": [
+    "core"
+  ],
+  "skills": []
+}

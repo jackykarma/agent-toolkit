@@ -1,0 +1,17 @@
+{
+  "name": "core",
+  "displayName": "基础技能包",
+  "version": "0.1.0",
+  "description": "跨领域复用的思考、技能发现、中文润色、绘图与文档制作能力。",
+  "dependencies": [],
+  "skills": [
+    "archify",
+    "doc-diagrams",
+    "find-skills",
+    "first-principles-thinking",
+    "frontend-design",
+    "html-document",
+    "humanizer-zh",
+    "pptx"
+  ]
+}

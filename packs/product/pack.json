@@ -1,0 +1,10 @@
+{
+  "name": "product",
+  "displayName": "产品需求开发技能包",
+  "version": "0.1.0",
+  "description": "覆盖从需求澄清、产品设计到开发、测试与验收的工作。",
+  "dependencies": [
+    "core"
+  ],
+  "skills": []
+}

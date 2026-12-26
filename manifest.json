@@ -1,19 +1,17 @@
 {
-  "name": "agent-toolkit",
+  "name": "jacky-skills",
   "version": "0.1.0",
-  "description": "个人跨项目 AI Agent 插件包，集中管理常用 Rules、Skills 与工具脚本。",
+  "description": "按领域组织的个人 AI 技能包、可复用技能与共享工具。",
   "targets": {
     "cursor": {
-      "skillsDir": "~/.cursor/skills",
-      "rulesDir": "~/.cursor/rules"
+      "skillsDir": "~/.cursor/skills"
     },
     "claude": {
-      "skillsDir": "~/.claude/skills",
-      "rulesDir": "~/.claude/rules"
+      "skillsDir": "~/.claude/skills"
     }
   },
   "directories": {
-    "rules": "rules",
+    "packs": "packs",
     "skills": "skills",
     "tools": "tools"
   }

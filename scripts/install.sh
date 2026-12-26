@@ -25,7 +25,6 @@ done
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 SKILLS_SRC="$REPO_ROOT/skills"
-RULES_SRC="$REPO_ROOT/rules"
 
 install_item() {
   local src="$1"
@@ -44,11 +43,10 @@ install_item() {
 sync_target() {
   local name="$1"
   local skills_dest="$2"
-  local rules_dest="$3"
 
   echo ""
   echo "=== Syncing to $name ($MODE) ==="
-  mkdir -p "$skills_dest" "$rules_dest"
+  mkdir -p "$skills_dest"
 
   for dir in "$SKILLS_SRC"/*/; do
     [[ -d "$dir" ]] || continue
@@ -58,22 +56,14 @@ sync_target() {
       install_item "${dir%/}" "$skills_dest/$skill_name"
     fi
   done
-
-  for file in "$RULES_SRC"/*.md; do
-    [[ -f "$file" ]] || continue
-    local base
-    base="$(basename "$file")"
-    [[ "$base" == "README.md" ]] && continue
-    install_item "$file" "$rules_dest/$base"
-  done
 }
 
 if [[ "$TARGET" == "all" || "$TARGET" == "cursor" ]]; then
-  sync_target "Cursor" "$HOME/.cursor/skills" "$HOME/.cursor/rules"
+  sync_target "Cursor" "$HOME/.cursor/skills"
 fi
 
 if [[ "$TARGET" == "all" || "$TARGET" == "claude" ]]; then
-  sync_target "Claude Code" "$HOME/.claude/skills" "$HOME/.claude/rules"
+  sync_target "Claude Code" "$HOME/.claude/skills"
 fi
 
 echo ""

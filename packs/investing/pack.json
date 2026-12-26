@@ -1,0 +1,10 @@
+{
+  "name": "investing",
+  "displayName": "股票投资技能包",
+  "version": "0.1.0",
+  "description": "用于公司研究、财报分析、估值和投资决策复盘。",
+  "dependencies": [
+    "core"
+  ],
+  "skills": []
+}

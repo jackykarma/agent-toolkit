@@ -9,7 +9,6 @@ param(
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $SkillsSource = Join-Path $RepoRoot "skills"
-$RulesSource = Join-Path $RepoRoot "rules"
 
 function Install-Item {
     param(
@@ -34,14 +33,12 @@ function Install-Item {
 function Sync-Target {
     param(
         [string]$Name,
-        [string]$SkillsDestRoot,
-        [string]$RulesDestRoot
+        [string]$SkillsDestRoot
     )
 
     Write-Host "`n=== Syncing to $Name ($Mode) ===" -ForegroundColor Cyan
 
     New-Item -ItemType Directory -Path $SkillsDestRoot -Force | Out-Null
-    New-Item -ItemType Directory -Path $RulesDestRoot -Force | Out-Null
 
     Get-ChildItem -Path $SkillsSource -Directory | ForEach-Object {
         $skillFile = Join-Path $_.FullName "SKILL.md"
@@ -50,11 +47,6 @@ function Sync-Target {
             Install-Item -SourcePath $_.FullName -DestPath $dest -InstallMode $Mode
         }
     }
-
-    Get-ChildItem -Path $RulesSource -File -Filter "*.md" | Where-Object { $_.Name -ne "README.md" } | ForEach-Object {
-        $dest = Join-Path $RulesDestRoot $_.Name
-        Install-Item -SourcePath $_.FullName -DestPath $dest -InstallMode $Mode
-    }
 }
 
 $targets = @()
@@ -62,19 +54,17 @@ if ($Target -eq "all" -or $Target -eq "cursor") {
     $targets += @{
         Name   = "Cursor"
         Skills = Join-Path $HOME ".cursor\skills"
-        Rules  = Join-Path $HOME ".cursor\rules"
     }
 }
 if ($Target -eq "all" -or $Target -eq "claude") {
     $targets += @{
         Name   = "Claude Code"
         Skills = Join-Path $HOME ".claude\skills"
-        Rules  = Join-Path $HOME ".claude\rules"
     }
 }
 
 foreach ($t in $targets) {
-    Sync-Target -Name $t.Name -SkillsDestRoot $t.Skills -RulesDestRoot $t.Rules
+    Sync-Target -Name $t.Name -SkillsDestRoot $t.Skills
 }
 
 Write-Host "`nDone." -ForegroundColor Green

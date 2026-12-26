@@ -1,56 +1,71 @@
-# agent-toolkit
+# jacky-skills
 
-个人跨项目 AI Agent 插件包，集中管理日常高频使用的 **Rules（规则）**、**Skills（技能）** 与 **Tools（工具脚本）**，支持通过安装脚本一键同步或软链到 Cursor、Claude Code 等不同工具目录，在多个项目间复用。
+个人 AI 技能仓库。每个技能在 [skills/](skills/) 下维护一份，按使用场景编入 [packs/](packs/) 中的一个或多个技能包。
+
+## 技能包
+
+| 技能包 | 范围 | 依赖 | 直接收录 |
+| --- | --- | --- | --- |
+| [基础](packs/core/README.md) · `core` | 思考、技能发现、中文润色、绘图、设计、文档制作 | 无 | 8 |
+| [产品需求开发](packs/product/README.md) · `product` | 需求、设计、开发、测试与验收 | `core` | 0 |
+| [股票投资](packs/investing/README.md) · `investing` | 公司研究、财报、估值与复盘 | `core` | 0 |
+| [学习成长](packs/learning/README.md) · `learning` | 学习规划、精读、知识整理与自测 | `core` | 0 |
+| [视频制作](packs/video/README.md) · `video` | 选题、脚本、分镜、剪辑与发布 | `core` | 0 |
+
+每个包的 `pack.json` 记录技能清单及依赖。当前四个领域包已建好目录，专属技能会按需添加。
 
 ## 目录结构
 
 ```text
-agent-toolkit/
-├── manifest.json           # 插件清单与目标目录映射
-├── rules/                  # 通用规则（编码规范、提交规范、工作流约束等）
-│   ├── README.md
-│   └── example-rule.md
-├── skills/                 # 可复用技能（每个技能独立目录 + SKILL.md）
-│   ├── README.md
-│   └── example-skill/
+jacky-skills/
+├── AGENTS.md                 # 本仓库的维护约定
+├── README.md
+├── manifest.json             # 安装目标和目录映射
+├── packs/                    # 每个包包含 pack.json 和 README.md
+│   ├── core/
+│   ├── product/
+│   ├── investing/
+│   ├── learning/
+│   └── video/
+├── skills/                   # 技能实现
+│   └── <skill-name>/
 │       └── SKILL.md
-├── tools/                  # 常用脚本与 CLI 工具
-│   └── README.md
-└── scripts/
-    ├── install.ps1         # Windows PowerShell 安装脚本
-    └── install.sh          # macOS / Linux 安装脚本
+├── tools/                    # 跨技能共享的工具
+├── scripts/                  # 仓库管理和安装脚本
+│   ├── install.ps1
+│   └── install.sh
+└── docs/                     # 维护文档
+    └── skill-development.md
 ```
 
-## 快速安装
+## 安装
 
-### Windows (PowerShell)
+当前脚本全量安装 `skills/` 下含有 `SKILL.md` 的一级目录，暂不支持按包安装。默认复制到 `~/.cursor/skills` 和 `~/.claude/skills`。**安装会替换目标中的同名技能目录**，请先保存其中的本地修改。
+
+### Windows PowerShell
 
 ```powershell
-# 默认同步到 Cursor 与 Claude Code（复制模式）
+# 全量复制到 Cursor 和 Claude Code
 .\scripts\install.ps1
 
-# 仅安装到 Cursor
-.\scripts\install.ps1 -Target cursor
-
-# 使用软链接模式（修改本仓库后立即生效，Windows 需开发者模式或管理员权限）
-.\scripts\install.ps1 -Target all -Mode link
+# 只为 Cursor 创建符号链接
+.\scripts\install.ps1 -Target cursor -Mode link
 ```
+
+Windows 创建符号链接可能需要启用开发者模式或使用管理员权限。
 
 ### macOS / Linux
 
 ```bash
-chmod +x ./scripts/install.sh
+# 全量复制到 Cursor 和 Claude Code
+bash scripts/install.sh
 
-# 默认同步到 Cursor 与 Claude Code（复制模式）
-./scripts/install.sh
-
-# 仅安装到 Cursor，使用软链接模式
-./scripts/install.sh --target cursor --mode link
+# 只为 Claude Code 创建符号链接
+bash scripts/install.sh --target claude --mode link
 ```
 
-## 如何扩充内容
+目标可选 `all`、`cursor`、`claude`，模式可选 `copy`、`link`。复制模式下更新技能后需要重新安装。链接模式下修改已有技能会直接生效，新增技能后需要重新运行脚本。
 
-1. **新增 Rule**：在 `rules/` 下新增 `.md` 文件，参见 `rules/README.md`。
-2. **新增 Skill**：在 `skills/<skill-name>/` 下新增 `SKILL.md` 及配套脚本/模板，参见 `skills/README.md`。
-3. **新增 Tool**：将通用脚本或 CLI 工具放入 `tools/`，并在 `tools/README.md` 记录用法。
-4. 更新完成后，重新运行安装脚本即可同步到本机各工具目录（使用 `link` 模式则无需重复执行）。
+## 扩展仓库
+
+参阅[新增和维护技能](docs/skill-development.md)，了解如何编写技能、选择归属和更新包清单。通用脚本与 CLI 工具的用法记录在 [tools/README.md](tools/README.md)。
